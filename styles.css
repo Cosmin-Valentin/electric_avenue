@@ -1,0 +1,137 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #f8f9fa 0%,
+        #e9ecef 100%
+    );
+    perspective: 1000px;
+}
+
+.plan-wrap {
+    width: 100%;
+    max-width: 1400px;
+    min-width: 480px;
+    margin: 0 auto;
+    height: 100vh;
+    display: flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 
+        0 20px 40px rgba(0,0,0,0.08),
+        0 0 50px rgba(0,0,0,0.05);
+    background: #fff;
+    border-radius: 4px;
+    padding: 2rem;
+}
+
+svg#plan {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 926 / 692; 
+    background: transparent; 
+    max-height: 95vh;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+}
+
+#walls rect:not([fill^="url"]):not(.mcb-box, .tips-box) {
+    fill: #000;
+}
+
+#walls rect.mcb-box {
+    fill: #666;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    background: radial-gradient(
+        circle at var(--x) var(--y),
+        transparent 2%,
+        rgba(0, 0, 0, 0.5) 4%,
+        rgba(0, 0, 0, 0.85) 12%,
+        rgba(0, 0, 0, 0.98) 100%
+    );
+    pointer-events: none;
+    z-index: 10;
+}
+
+.overlay.active {
+    opacity: 1;
+    transition: opacity 0.25s ease 0.05s;
+}
+
+.light-target {
+    transition: all 0.3s ease;
+}
+
+.switch-trigger,
+.mcb-toggle,
+use[href="#panelSymbol"] {
+    cursor: pointer;
+}
+
+.mcb-toggle .mcb {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.mcb-toggle .mcb.active {
+    opacity: 1;
+}
+
+.element-overlay {
+    transition: opacity 0.3s ease;
+    mix-blend-mode: soft-light;
+    filter: blur(3px);
+    pointer-events: none;
+}
+
+.element-overlay.inactive,
+.element-overlay.general-inactive {
+    opacity: 0.7;
+    fill: rgb(255, 0, 0);
+}
+
+#tips, .mcb-toggle {
+  user-select: none;      
+  -webkit-user-select: none;
+  -moz-user-select: none;  
+  -ms-user-select: none;  
+}
+
+.panel-overlay {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50vw;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    background: rgba(0,0,0,0.65); 
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.panel-overlay img {
+    width: 100%;
+    height: auto;  
+    object-fit: contain;
+}
